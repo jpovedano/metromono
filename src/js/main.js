@@ -864,6 +864,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bpmSlider.value = String(clamped);
     bpmInput.value = String(clamped);
     readoutBpm.textContent = String(clamped);
+    saveState();
   }
 
   function renderBeatDots() {
@@ -952,6 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {
     beatsPerBar = parseInt(e.target.value, 10);
     nextBeatIndex = 0;
     renderBeatDots();
+    saveState();
   });
 
   volumeSlider.addEventListener('input', (e) => {
@@ -965,6 +967,7 @@ document.addEventListener('DOMContentLoaded', () => {
       muteBtn.innerHTML = `<span class="dot"></span>Mute`;
     }
     applyMasterVolume();
+    saveState();
   });
 
   muteBtn.addEventListener('click', () => {
@@ -973,15 +976,18 @@ document.addEventListener('DOMContentLoaded', () => {
     muteBtn.classList.toggle('muted', isMuted);
     muteBtn.innerHTML = `<span class="dot"></span>${isMuted ? 'Muted' : 'Mute'}`;
     applyMasterVolume();
+    saveState();
   });
 
   animSelect.addEventListener('change', (e) => {
     animMode = e.target.value;
     applyAnimModeUI();
+    saveState();
   });
 
   clickSoundSelect.addEventListener('change', (e) => {
     clickSound = e.target.value;
+    saveState();
   });
 
   hitModeBtns.forEach((btn) => {
@@ -989,6 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hitMode = btn.dataset.mode;
       hitModeBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
+      saveState();
     });
   });
 
@@ -997,6 +1004,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleClickBtn.setAttribute('aria-pressed', String(clickEnabled));
     toggleClickBtn.classList.toggle('click-on', clickEnabled);
     toggleClickBtn.innerHTML = `<span class="dot"></span>Click: ${clickEnabled ? 'ON' : 'OFF'}`;
+    saveState();
   });
 
   toggleInstBtn.addEventListener('click', () => {
@@ -1005,6 +1013,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleInstBtn.classList.toggle('inst-on', instEnabled);
     const label = animMode === 'snare' ? 'Snare' : 'Cymbal';
     toggleInstBtn.innerHTML = `<span class="dot"></span>${label}: ${instEnabled ? 'ON' : 'OFF'}`;
+    saveState();
   });
 
   toggleSyncBtn.addEventListener('click', () => {
@@ -1012,7 +1021,83 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleSyncBtn.setAttribute('aria-pressed', String(!isHidden));
   });
 
+  const STORAGE_KEY = 'jolly_chimp_metronome_state_v1';
+
+  function saveState() {
+    try {
+      const state = {
+        bpm,
+        beatsPerBar,
+        hitMode,
+        clickEnabled,
+        instEnabled,
+        isMuted,
+        masterVolume,
+        clickSound,
+        animMode,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {
+      // Ignore storage errors (e.g., private browsing / quota)
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+
+      if (typeof saved.bpm === 'number' && !Number.isNaN(saved.bpm)) {
+        setBpm(saved.bpm);
+      }
+      if (typeof saved.beatsPerBar === 'number' && timeSigSelect.querySelector(`option[value="${saved.beatsPerBar}"]`)) {
+        beatsPerBar = saved.beatsPerBar;
+        timeSigSelect.value = String(beatsPerBar);
+      }
+      if (['every', 'downbeat', 'backbeat'].includes(saved.hitMode)) {
+        hitMode = saved.hitMode;
+        hitModeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === hitMode));
+      }
+      if (typeof saved.clickEnabled === 'boolean') {
+        clickEnabled = saved.clickEnabled;
+        toggleClickBtn.setAttribute('aria-pressed', String(clickEnabled));
+        toggleClickBtn.classList.toggle('click-on', clickEnabled);
+        toggleClickBtn.innerHTML = `<span class="dot"></span>Click: ${clickEnabled ? 'ON' : 'OFF'}`;
+      }
+      if (typeof saved.instEnabled === 'boolean') {
+        instEnabled = saved.instEnabled;
+        toggleInstBtn.setAttribute('aria-pressed', String(instEnabled));
+        toggleInstBtn.classList.toggle('inst-on', instEnabled);
+      }
+      if (typeof saved.masterVolume === 'number' && saved.masterVolume >= 0 && saved.masterVolume <= 1) {
+        masterVolume = saved.masterVolume;
+        const pct = Math.round(masterVolume * 100);
+        volumeSlider.value = String(pct);
+        volumePct.textContent = `${pct}%`;
+      }
+      if (typeof saved.isMuted === 'boolean') {
+        isMuted = saved.isMuted;
+        muteBtn.setAttribute('aria-pressed', String(isMuted));
+        muteBtn.classList.toggle('muted', isMuted);
+        muteBtn.innerHTML = `<span class="dot"></span>${isMuted ? 'Muted' : 'Mute'}`;
+      }
+      if (typeof saved.clickSound === 'string' && clickSoundSelect.querySelector(`option[value="${saved.clickSound}"]`)) {
+        clickSound = saved.clickSound;
+        clickSoundSelect.value = clickSound;
+      }
+      if (typeof saved.animMode === 'string' && animSelect.querySelector(`option[value="${saved.animMode}"]`)) {
+        animMode = saved.animMode;
+        animSelect.value = animMode;
+      }
+    } catch (_) {
+      // Ignore malformed storage data
+    }
+  }
+
   // Initialize UI
+  loadState();
   renderBeatDots();
   applyAnimModeUI();
   updateAudioStatusUI();
