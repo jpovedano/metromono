@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jolly Chimp Metronome - Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px; background: #f5f2ea; color: #2c2420; }
+    h1 { margin-bottom: 12px; }
+    .pass { color: #16a34a; font-weight: 600; }
+    .fail { color: #dc3f68; font-weight: 600; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Unit Tests</h1>
+  <p id="summary"></p>
+  <ul id="results"></ul>
+
+  <script src="../src/js/i18n.js"></script>
+  <script src="../src/js/storage.js"></script>
+  <script src="../src/js/metronome.js"></script>
+  <script src="./unit.test.js"></script>
+  <script>
+    const list = document.getElementById('results');
+    const summary = document.getElementById('summary');
+    const results = window.UnitTestResults || [];
+    const passed = results.filter((r) => r.pass).length;
+    summary.textContent = `${passed} / ${results.length} tests passed`;
+    results.forEach((r) => {
+      const li = document.createElement('li');
+      li.className = r.pass ? 'pass' : 'fail';
+      li.textContent = `${r.pass ? 'PASS' : 'FAIL'}: ${r.name}${r.error ? ' — ' + r.error : ''}`;
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>
