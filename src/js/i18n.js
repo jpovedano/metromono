@@ -35,6 +35,7 @@
       audioIdle: 'Audio: idle',
       audioRunning: 'Audio: running',
       audioSuspended: 'Audio: suspended',
+      madeBy: 'Made by',
     },
     es: {
       badge: 'Metrónomo',
@@ -71,6 +72,7 @@
       audioIdle: 'Audio: inactivo',
       audioRunning: 'Audio: activo',
       audioSuspended: 'Audio: suspendido',
+      madeBy: 'Hecho por',
     },
   };
 

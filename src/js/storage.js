@@ -1,5 +1,5 @@
 (function (root) {
-  const STORAGE_KEY = 'jolly_chimp_metronome_state_v1';
+  const STORAGE_KEY = 'metromono_state_v1';
 
   function clampBpm(newBpm) {
     return Math.max(40, Math.min(220, Math.round(Number(newBpm) || 100)));
