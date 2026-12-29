@@ -14,14 +14,30 @@
     <header class="header">
       <h1 class="font-display title">
         <span>Jolly Chimp</span>
-        <span class="badge">Metronome</span>
+        <span class="badge" data-i18n="badge">Metronome</span>
       </h1>
       <div class="header-actions">
+        <button id="langBtn" type="button" class="btn-ghost" aria-label="Language" title="Switch language" style="display:inline-flex;align-items:center;gap:6px;">
+          <svg id="flagEn" width="22" height="15" viewBox="0 0 60 30" aria-hidden="true" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.15);">
+            <clipPath id="ukClip"><rect width="60" height="30"/></clipPath>
+            <g clip-path="url(#ukClip)">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+            </g>
+          </svg>
+          <svg id="flagEs" class="hidden" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.15);">
+            <rect width="22" height="15" fill="#aa151b"/>
+            <rect y="3.75" width="22" height="7.5" fill="#f1bf00"/>
+          </svg>
+        </button>
         <span id="audioStatusBadge" class="audio-status" title="Web Audio API state">
           <span class="status-dot"></span>
           <span id="audioStatusText">Audio: idle</span>
         </span>
-        <button id="toggleSyncBtn" type="button" class="btn-ghost" aria-pressed="false">
+        <button id="toggleSyncBtn" type="button" class="btn-ghost" aria-pressed="false" data-i18n="syncReadout">
           Sync Readout
         </button>
       </div>
@@ -365,9 +381,9 @@
           <span class="shortcut-hint">(Space)</span>
         </button>
 
-        <button id="tapBtn" type="button" class="btn-secondary">Tap Tempo</button>
+        <button id="tapBtn" type="button" class="btn-secondary" data-i18n="tapTempo">Tap Tempo</button>
 
-        <button id="testSoundBtn" type="button" class="btn-secondary">Test Sound</button>
+        <button id="testSoundBtn" type="button" class="btn-secondary" data-i18n="testSound">Test Sound</button>
 
         <select id="timeSigSelect" class="time-select" aria-label="Time Signature">
           <option value="2">2 / 4</option>
@@ -379,7 +395,7 @@
 
       <!-- Master Volume Row -->
       <div class="volume-row">
-        <span class="volume-label">Volume</span>
+        <span class="volume-label" data-i18n="volume">Volume</span>
         <input id="volumeSlider" type="range" min="0" max="100" value="85" class="range-slider vol-slider" aria-label="Master Volume" />
         <span id="volumePct" class="volume-pct">85%</span>
         <button id="muteBtn" type="button" class="toggle-pill" aria-pressed="false">
@@ -390,22 +406,22 @@
       <!-- Animation & Click Sound Selectors -->
       <div class="selectors-grid">
         <div class="selector-card">
-          <label for="animSelect" class="sound-label">Animation</label>
+          <label for="animSelect" class="sound-label" data-i18n="animation">Animation</label>
           <select id="animSelect" class="sound-select" aria-label="Animation">
-            <option value="cymbals" selected>Cymbals</option>
-            <option value="snare">Snare Drum</option>
-            <option value="numbers">Numbers</option>
-            <option value="metronome">Classical Metronome</option>
+            <option value="cymbals" selected data-i18n="animCymbals">Cymbals</option>
+            <option value="snare" data-i18n="animSnare">Snare Drum</option>
+            <option value="numbers" data-i18n="animNumbers">Numbers</option>
+            <option value="metronome" data-i18n="animMetronome">Classical Metronome</option>
           </select>
         </div>
 
         <div class="selector-card">
-          <label for="clickSoundSelect" class="sound-label">Click Sound</label>
+          <label for="clickSoundSelect" class="sound-label" data-i18n="clickSound">Click Sound</label>
           <select id="clickSoundSelect" class="sound-select" aria-label="Click Sound">
-            <option value="gm_woodblock" selected>GM Woodblock (76/77)</option>
-            <option value="gm_metronome">GM Metronome &amp; Bell (33/34)</option>
-            <option value="gm_sidestick">GM Side Stick / Rim (37)</option>
-            <option value="mechanical">Mechanical (Tick-Tock)</option>
+            <option value="gm_woodblock" selected data-i18n="soundWoodblock">GM Woodblock (76/77)</option>
+            <option value="gm_metronome" data-i18n="soundMetronome">GM Metronome &amp; Bell (33/34)</option>
+            <option value="gm_sidestick" data-i18n="soundSidestick">GM Side Stick / Rim (37)</option>
+            <option value="mechanical" data-i18n="soundMechanical">Mechanical (Tick-Tock)</option>
           </select>
         </div>
       </div>
@@ -413,9 +429,9 @@
       <!-- Hit Pattern & Independent Sound Toggles -->
       <div class="bottom-row">
         <div class="segmented" role="group" aria-label="Hit Pattern">
-          <button type="button" data-mode="every" class="hit-mode-btn active">Every Beat</button>
-          <button type="button" data-mode="downbeat" class="hit-mode-btn">Downbeat (1)</button>
-          <button type="button" data-mode="backbeat" class="hit-mode-btn">Backbeat (2 &amp; 4)</button>
+          <button type="button" data-mode="every" class="hit-mode-btn active" data-i18n="hitEvery">Every Beat</button>
+          <button type="button" data-mode="downbeat" class="hit-mode-btn" data-i18n="hitDownbeat">Downbeat (1)</button>
+          <button type="button" data-mode="backbeat" class="hit-mode-btn" data-i18n="hitBackbeat">Backbeat (2 &amp; 4)</button>
         </div>
 
         <div class="toggles">
@@ -430,7 +446,9 @@
     </section>
   </main>
 
+  <script defer src="src/js/i18n.js"></script>
+  <script defer src="src/js/storage.js"></script>
+  <script defer src="src/js/metronome.js"></script>
   <script defer src="src/js/main.js"></script>
-  </script>
 </body>
 </html>

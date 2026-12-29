@@ -466,14 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. LOOKAHEAD SCHEDULER
   // =========================================================================
   function shouldHitOnBeat(beatInBar) {
-    if (hitMode === 'every') return true;
-    if (hitMode === 'downbeat') return beatInBar === 0;
-    if (hitMode === 'backbeat') {
-      if (beatsPerBar === 4) return beatInBar === 1 || beatInBar === 3;
-      if (beatsPerBar === 6) return beatInBar === 3;
-      return beatInBar === 1;
-    }
-    return true;
+    return window.AppMetronome.shouldHitOnBeat(hitMode, beatInBar, beatsPerBar);
   }
 
   function scheduler() {
@@ -815,7 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nextBeatIndex = 0;
     nextNoteTime = ctx.currentTime + 0.05;
 
-    startStopLabel.textContent = 'Stop';
+    startStopLabel.textContent = t('stop');
     playIcon.classList.add('hidden');
     stopIcon.classList.remove('hidden');
     startStopBtn.classList.add('playing');
@@ -839,7 +832,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentBeatInfo = null;
     lastDrawnBeat = null;
 
-    startStopLabel.textContent = 'Start';
+    startStopLabel.textContent = t('start');
     playIcon.classList.remove('hidden');
     stopIcon.classList.add('hidden');
     startStopBtn.classList.remove('playing');
@@ -859,7 +852,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function setBpm(newBpm) {
-    const clamped = Math.max(40, Math.min(220, Math.round(Number(newBpm) || 100)));
+    const clamped = window.AppStorage.clampBpm(newBpm);
     bpm = clamped;
     bpmSlider.value = String(clamped);
     bpmInput.value = String(clamped);
@@ -898,18 +891,20 @@ document.addEventListener('DOMContentLoaded', () => {
     metronomeBody.setAttribute('transform', 'translate(0, 0)');
 
     if (isNumbers) {
-      tapHint.innerHTML = 'Click the stage or press <strong>C</strong> anytime to trigger a hit';
+      tapHint.innerHTML = t('hintNumbers');
     } else if (isMetronome) {
-      tapHint.innerHTML = 'Click the metronome or press <strong>C</strong> anytime to trigger a hit';
+      tapHint.innerHTML = t('hintMetronome');
     } else if (isSnare) {
-      tapHint.innerHTML = 'Click the chimp or press <strong>C</strong> anytime to hit the snare';
+      tapHint.innerHTML = t('hintSnare');
     } else {
-      tapHint.innerHTML = 'Click the chimp or press <strong>C</strong> anytime to crash cymbals';
+      tapHint.innerHTML = t('hintCymbals');
     }
 
-    const label = isSnare ? 'Snare' : 'Cymbal';
-    toggleInstBtn.innerHTML = `<span class="dot"></span>${label}: ${instEnabled ? 'ON' : 'OFF'}`;
+    const label = isSnare ? t('snareLabel') : t('cymbalLabel');
+    toggleInstBtn.innerHTML = `<span class="dot"></span>${label}: ${instEnabled ? t('on') : t('off')}`;
   }
+
+  // Language toggle wired after DOM refs are initialized below
 
   // Wire Event Listeners
   chimpStage.addEventListener('click', triggerManualHit);
@@ -1021,33 +1016,62 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleSyncBtn.setAttribute('aria-pressed', String(!isHidden));
   });
 
-  const STORAGE_KEY = 'jolly_chimp_metronome_state_v1';
+  const langBtn = document.getElementById('langBtn');
+  const flagEn = document.getElementById('flagEn');
+  const flagEs = document.getElementById('flagEs');
+
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'es' : 'en');
+      saveState();
+    });
+  }
+
+  const { TRANSLATIONS, detectLanguage, translate } = window.AppI18n;
+  let currentLang = detectLanguage();
+
+  function t(key) {
+    return translate(currentLang, key);
+  }
+
+  function applyLanguage(lang) {
+    currentLang = TRANSLATIONS[lang] ? lang : 'en';
+    document.documentElement.lang = currentLang;
+    if (flagEn) flagEn.classList.toggle('hidden', currentLang !== 'en');
+    if (flagEs) flagEs.classList.toggle('hidden', currentLang !== 'es');
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(key);
+    });
+
+    if (startStopLabel) startStopLabel.textContent = isPlaying ? t('stop') : t('start');
+    if (muteBtn) muteBtn.innerHTML = `<span class="dot"></span>${isMuted ? t('muted') : t('mute')}`;
+    if (toggleClickBtn) {
+      toggleClickBtn.innerHTML = `<span class="dot"></span>${t('clickLabel')}: ${clickEnabled ? t('on') : t('off')}`;
+    }
+    applyAnimModeUI();
+    updateAudioStatusUI();
+  }
 
   function saveState() {
-    try {
-      const state = {
-        bpm,
-        beatsPerBar,
-        hitMode,
-        clickEnabled,
-        instEnabled,
-        isMuted,
-        masterVolume,
-        clickSound,
-        animMode,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {
-      // Ignore storage errors (e.g., private browsing / quota)
-    }
+    window.AppStorage.saveState(window.localStorage, {
+      bpm,
+      beatsPerBar,
+      hitMode,
+      clickEnabled,
+      instEnabled,
+      isMuted,
+      masterVolume,
+      clickSound,
+      animMode,
+      lang: currentLang,
+    });
   }
 
   function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (!saved || typeof saved !== 'object') return;
+    const saved = window.AppStorage.loadState(window.localStorage);
+    if (!saved) return;
 
       if (typeof saved.bpm === 'number' && !Number.isNaN(saved.bpm)) {
         setBpm(saved.bpm);
@@ -1091,14 +1115,13 @@ document.addEventListener('DOMContentLoaded', () => {
         animMode = saved.animMode;
         animSelect.value = animMode;
       }
-    } catch (_) {
-      // Ignore malformed storage data
-    }
+      if (typeof saved.lang === 'string' && TRANSLATIONS[saved.lang]) {
+        currentLang = saved.lang;
+      }
   }
 
   // Initialize UI
   loadState();
   renderBeatDots();
-  applyAnimModeUI();
-  updateAudioStatusUI();
+  applyLanguage(currentLang);
 });

@@ -1,0 +1,9 @@
+{
+  "name": "metromono",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A funny and visual metronome for your musical practice",
+  "scripts": {
+    "test": "node tests/unit.test.js"
+  }
+}
