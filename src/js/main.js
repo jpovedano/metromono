@@ -93,6 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const sparkLines = document.getElementById('sparkLines');
 
   const snareModeGroup = document.getElementById('snareModeGroup');
+  const numbersModeGroup = document.getElementById('numbersModeGroup');
+  const numberBadge = document.getElementById('numberBadge');
+  const beatNumberText = document.getElementById('beatNumberText');
+  const beatNumberShadow = document.getElementById('beatNumberShadow');
+  const metronomeModeGroup = document.getElementById('metronomeModeGroup');
+  const metronomeBody = document.getElementById('metronomeBody');
+  const metronomePendulum = document.getElementById('metronomePendulum');
   const snareLeftArmPath = document.getElementById('snareLeftArmPath');
   const snareLeftArmFill = document.getElementById('snareLeftArmFill');
   const snareRightArmPath = document.getElementById('snareRightArmPath');
@@ -589,6 +596,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function applyChimpPose(phase, willHit, isAccent, nextBeatWillHit, hand) {
+    if (animMode === 'numbers') {
+      const beatNum = currentBeatInfo ? currentBeatInfo.beatInBar + 1 : 1;
+      beatNumberText.textContent = String(beatNum);
+      beatNumberShadow.textContent = String(beatNum);
+      beatNumberText.setAttribute('fill', isAccent ? '#dc3f68' : '#a564b3');
+      const pop = 1 + Math.exp(-phase * 8) * (isAccent ? 0.22 : 0.14);
+      const sx = pop;
+      const sy = 1 + (pop - 1) * 0.85;
+      numberBadge.setAttribute('transform', `translate(250, 210) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+      return;
+    }
+
+    if (animMode === 'metronome') {
+      const dir = hand === 0 ? 1 : -1;
+      const angle = Math.cos(phase * Math.PI) * 28 * dir;
+      metronomePendulum.setAttribute('transform', `rotate(${angle.toFixed(2)} 250 286)`);
+      const bodyBounce = Math.exp(-phase * 9) * (isAccent ? 4.5 : 2.5);
+      metronomeBody.setAttribute('transform', `translate(0, ${bodyBounce.toFixed(2)})`);
+      return;
+    }
+
     let clashAmount = 0;
     let wobble = 0;
 
@@ -850,15 +878,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyAnimModeUI() {
     const isSnare = animMode === 'snare';
-    cymbalsModeGroup.classList.toggle('hidden', isSnare);
+    const isNumbers = animMode === 'numbers';
+    const isMetronome = animMode === 'metronome';
+    const isMonkey = !isNumbers && !isMetronome;
+
+    monkeyBody.classList.toggle('hidden', !isMonkey);
+    cymbalsModeGroup.classList.toggle('hidden', animMode !== 'cymbals');
     snareModeGroup.classList.toggle('hidden', !isSnare);
+    numbersModeGroup.classList.toggle('hidden', !isNumbers);
+    metronomeModeGroup.classList.toggle('hidden', !isMetronome);
+
     applyImpactEffects(1, false);
     applySnareEffects(1, false, 0);
     setArmsPose(0, 0);
     setSnarePose(0, 0);
-    tapHint.innerHTML = isSnare
-      ? 'Click the chimp or press <strong>C</strong> anytime to hit the snare'
-      : 'Click the chimp or press <strong>C</strong> anytime to crash cymbals';
+    numberBadge.setAttribute('transform', 'translate(250, 210) scale(1)');
+    metronomePendulum.setAttribute('transform', 'rotate(0 250 286)');
+    metronomeBody.setAttribute('transform', 'translate(0, 0)');
+
+    if (isNumbers) {
+      tapHint.innerHTML = 'Click the stage or press <strong>C</strong> anytime to trigger a hit';
+    } else if (isMetronome) {
+      tapHint.innerHTML = 'Click the metronome or press <strong>C</strong> anytime to trigger a hit';
+    } else if (isSnare) {
+      tapHint.innerHTML = 'Click the chimp or press <strong>C</strong> anytime to hit the snare';
+    } else {
+      tapHint.innerHTML = 'Click the chimp or press <strong>C</strong> anytime to crash cymbals';
+    }
+
     const label = isSnare ? 'Snare' : 'Cymbal';
     toggleInstBtn.innerHTML = `<span class="dot"></span>${label}: ${instEnabled ? 'ON' : 'OFF'}`;
   }

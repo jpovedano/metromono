@@ -265,6 +265,63 @@
               </g>
             </g>
           </g>
+
+          <!-- === NUMBERS MODE GROUP === -->
+          <g id="numbersModeGroup" class="hidden">
+            <g id="numberBadge" transform="translate(250, 210) scale(1)">
+              <!-- Cartoon shadow -->
+              <circle cx="0" cy="8" r="92" fill="#2c2420" opacity="0.14"/>
+              <!-- Outer badge ring -->
+              <circle id="numberRing" cx="0" cy="0" r="92" fill="#ffffff" stroke="#2c2420" stroke-width="6"/>
+              <circle id="numberInnerRing" cx="0" cy="0" r="78" fill="#f5f2ea" stroke="#2c2420" stroke-width="3" stroke-dasharray="10 8"/>
+              <!-- Beat number text (shadow + main) -->
+              <text id="beatNumberShadow" x="4" y="42" text-anchor="middle" font-size="118" font-weight="900"
+                    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                    fill="#2c2420" opacity="0.22">1</text>
+              <text id="beatNumberText" x="0" y="38" text-anchor="middle" font-size="118" font-weight="900"
+                    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                    fill="#dc3f68" stroke="#2c2420" stroke-width="5" paint-order="stroke">1</text>
+            </g>
+          </g>
+
+          <!-- === CLASSICAL METRONOME MODE GROUP === -->
+          <g id="metronomeModeGroup" class="hidden">
+            <g id="metronomeBody" transform="translate(0, 0)">
+              <!-- Base feet -->
+              <rect x="164" y="324" width="26" height="14" rx="6" fill="#5c2612" stroke="#2c2420" stroke-width="3.5"/>
+              <rect x="310" y="324" width="26" height="14" rx="6" fill="#5c2612" stroke="#2c2420" stroke-width="3.5"/>
+              <!-- Main wooden pyramid -->
+              <path d="M216 96 Q250 86 284 96 L342 318 Q345 330 332 330 L168 330 Q155 330 158 318 Z"
+                    fill="#a8552a" stroke="#2c2420" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Wood highlight -->
+              <path d="M222 104 L174 318 L190 318 L230 104 Z" fill="#c46d3b" opacity="0.65"/>
+              <!-- Front face plate -->
+              <path d="M228 118 L272 118 L302 296 L198 296 Z"
+                    fill="#f5f2ea" stroke="#2c2420" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Scale ticks -->
+              <g stroke="#6d6259" stroke-width="2.5" stroke-linecap="round">
+                <line x1="250" y1="134" x2="250" y2="274"/>
+                <line x1="238" y1="154" x2="262" y2="154"/>
+                <line x1="235" y1="180" x2="265" y2="180"/>
+                <line x1="232" y1="206" x2="268" y2="206"/>
+                <line x1="229" y1="232" x2="271" y2="232"/>
+                <line x1="226" y1="258" x2="274" y2="258"/>
+              </g>
+              <!-- Swinging pendulum arm -->
+              <g id="metronomePendulum" transform="rotate(0 250 286)">
+                <line x1="250" y1="286" x2="250" y2="106" stroke="#2c2420" stroke-width="8" stroke-linecap="round"/>
+                <line x1="250" y1="286" x2="250" y2="106" stroke="#d3afa4" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Sliding brass weight -->
+                <path d="M234 156 L266 156 L260 188 L240 188 Z"
+                      fill="#f7c948" stroke="#2c2420" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="250" cy="172" r="3.5" fill="#2c2420"/>
+              </g>
+              <!-- Pivot cap -->
+              <circle cx="250" cy="286" r="11" fill="#f7c948" stroke="#2c2420" stroke-width="3.5"/>
+              <!-- Bottom trim -->
+              <rect x="156" y="310" width="188" height="20" rx="6" fill="#8b3b1e" stroke="#2c2420" stroke-width="4"/>
+            </g>
+          </g>
         </svg>
       </div>
 
@@ -337,6 +394,8 @@
           <select id="animSelect" class="sound-select" aria-label="Animation">
             <option value="cymbals" selected>Cymbals</option>
             <option value="snare">Snare Drum</option>
+            <option value="numbers">Numbers</option>
+            <option value="metronome">Classical Metronome</option>
           </select>
         </div>
 
