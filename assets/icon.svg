@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="158.74001"
+   height="158.74016"
+   viewBox="0 0 41.99996 42"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   sodipodi:docname="icon.svg"
+   inkscape:export-filename="icon-512-maskable.png"
+   inkscape:export-xdpi="309.6384"
+   inkscape:export-ydpi="309.6384"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="false"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="11.288889"
+     inkscape:cx="79.41437"
+     inkscape:cy="79.41437"
+     inkscape:window-width="3840"
+     inkscape:window-height="2050"
+     inkscape:window-x="-12"
+     inkscape:window-y="1878"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer2"
+     inkscape:clip-to-page="false" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Fondo"
+     style="display:none">
+    <path
+       sodipodi:type="star"
+       style="fill:#ffb380;fill-opacity:0.72;stroke:#ffaa72;stroke-width:0.665001"
+       id="path1"
+       inkscape:flatsided="false"
+       sodipodi:sides="9"
+       sodipodi:cx="6.1874995"
+       sodipodi:cy="9.046875"
+       sodipodi:r1="24.742561"
+       sodipodi:r2="20.2889"
+       sodipodi:arg1="0.68879535"
+       sodipodi:arg2="1.0378612"
+       inkscape:rounded="0.34"
+       inkscape:randomized="0.02"
+       d="m 24.926809,25.102767 c -1.988138,2.342031 -5.42449,-0.101395 -8.071982,1.413835 -2.647492,1.51523 -3.404583,6.470265 -6.416605,6.989903 -3.0120225,0.519638 -4.13753,-4.392711 -7.1632181,-4.838692 -3.02568809,-0.44598 -6.2647613,3.700911 -8.9271979,2.241685 -2.6624365,-1.459226 -1.3846092,-6.719014 -3.4148746,-9.026855 -2.0302654,-2.307842 -7.1895234,-1.115957 -8.3390374,-3.932868 -1.149513,-2.816912 2.991157,-6.07381 3.036123,-9.1376168 0.04497,-3.0638066 -4.096939,-5.1077077 -3.170827,-7.99727951 0.926112,-2.88957179 5.707843,-2.01292059 7.6850815,-4.35488669 1.9772383,-2.3419661 0.7937112,-7.208618 3.4259633,-8.73745 2.6322521,-1.528832 6.11445566,2.099923 9.1218246,1.56182 3.0073689,-0.538104 4.7325382,-5.26119 7.7338746,-4.744639 3.001336,0.516551 3.393323,4.953041 6.085352,6.3787766 2.692028,1.4257354 6.97512,0.1901651 8.931163,2.5155481 1.956043,2.325383 -1.768636,6.00153955 -0.706615,8.8282413 1.062021,2.8267018 6.118676,3.9363642 6.151099,7.0085784 0.03242,3.0722146 -4.675919,3.5913506 -5.705947,6.4512466 -1.030029,2.859897 1.733961,7.038622 -0.254177,9.380653 z"
+       inkscape:transform-center-x="1.630878"
+       inkscape:transform-center-y="-0.39004614"
+       transform="matrix(0.84990852,0,0,0.84404275,15.381594,13.440249)" />
+  </g>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-57.679166,-44.319198)"
+     style="display:inline">
+    <g
+       id="monkeyHead"
+       transform="matrix(0.24039846,0,0,0.24738581,16.425845,25.24587)">
+      <path
+         d="m 226,122 c 12,-18 28,-26 42,-28 l -2,8 c 10,-6 20,-4 22,2 20,10 34,34 32,62 l 6,4 c -8,6 -8,20 -4,34 l -12,2 c -8,10 -22,14 -38,14 l -48,-4 c -14,-14 -20,-36 -16,-60 2,-16 10,-26 18,-34 z"
+         fill="#8b3b1e"
+         stroke="#2c2420"
+         stroke-width="2.6"
+         stroke-linejoin="round"
+         id="path26" />
+      <g
+         id="g27">
+        <ellipse
+           cx="322"
+           cy="176"
+           rx="14"
+           ry="16"
+           fill="#d3afa4"
+           stroke="#2c2420"
+           stroke-width="2.6"
+           id="ellipse26" />
+        <path
+           d="m 318,172 c 6,-4 10,3 4,10"
+           fill="none"
+           stroke="#2c2420"
+           stroke-width="2"
+           stroke-linecap="round"
+           id="path27" />
+      </g>
+      <path
+         d="m 224,128 c 12,-16 40,-22 62,-12 20,10 26,36 16,58 10,16 0,40 -28,44 -22,6 -48,8 -62,-2 -14,-10 -16,-18 -8,-26 -18,-6 -28,-12 -22,-20 6,-6 20,-8 32,-14 0,-10 4,-20 10,-28 z"
+         fill="#d3afa4"
+         stroke="#2c2420"
+         stroke-width="2.6"
+         stroke-linejoin="round"
+         id="path28" />
+      <path
+         d="m 226,126 c 8,-6 18,-6 24,-2"
+         fill="none"
+         stroke="#2c2420"
+         stroke-width="2"
+         stroke-linecap="round"
+         id="path29" />
+      <path
+         d="m 276,124 c 8,-2 16,2 20,8"
+         fill="none"
+         stroke="#2c2420"
+         stroke-width="2"
+         stroke-linecap="round"
+         id="path30" />
+      <!-- Big Round Bulging Googly Eyes -->
+      <g
+         id="eyesGroup">
+        <ellipse
+           id="leftEyeSclera"
+           cx="236"
+           cy="146"
+           rx="22"
+           ry="20"
+           fill="#f7fae8"
+           stroke="#2c2420"
+           stroke-width="2.6" />
+        <circle
+           id="leftPupil"
+           cx="232"
+           cy="147"
+           r="3.4000001"
+           fill="#2c2420" />
+        <ellipse
+           id="rightEyeSclera"
+           cx="272"
+           cy="147"
+           rx="21"
+           ry="19"
+           fill="#f7fae8"
+           stroke="#2c2420"
+           stroke-width="2.6" />
+        <circle
+           id="rightPupil"
+           cx="278"
+           cy="148"
+           r="3.4000001"
+           fill="#2c2420" />
+      </g>
+      <!-- Eyelids (brief goofy blink on accent hit) -->
+      <g
+         id="eyelids"
+         opacity="0">
+        <ellipse
+           cx="236"
+           cy="146"
+           rx="22"
+           ry="20"
+           fill="#d3afa4"
+           stroke="#2c2420"
+           stroke-width="2.6"
+           id="ellipse30" />
+        <path
+           d="m 218,148 q 18,8 36,0"
+           fill="none"
+           stroke="#2c2420"
+           stroke-width="2.6"
+           stroke-linecap="round"
+           id="path31" />
+        <ellipse
+           cx="272"
+           cy="147"
+           rx="21"
+           ry="19"
+           fill="#d3afa4"
+           stroke="#2c2420"
+           stroke-width="2.6"
+           id="ellipse31" />
+        <path
+           d="m 254,149 q 18,8 36,0"
+           fill="none"
+           stroke="#2c2420"
+           stroke-width="2.6"
+           stroke-linecap="round"
+           id="path32" />
+      </g>
+      <path
+         d="m 236,172 c 4,-5 12,-5 16,0"
+         fill="none"
+         stroke="#2c2420"
+         stroke-width="2.4"
+         stroke-linecap="round"
+         id="path33" />
+      <path
+         d="m 256,172 c 4,-5 12,-5 16,0"
+         fill="none"
+         stroke="#2c2420"
+         stroke-width="2.4"
+         stroke-linecap="round"
+         id="path34" />
+      <!-- Wide Goofy Toothy Grin -->
+      <g
+         id="mouth">
+        <path
+           d="m 198,188 c 24,10 64,12 96,2 0,12 -10,20 -30,22 -28,2 -56,-4 -68,-14 z"
+           fill="#f9f7ef"
+           stroke="#2c2420"
+           stroke-width="2.6"
+           stroke-linejoin="round"
+           id="path35" />
+        <line
+           x1="210"
+           y1="192"
+           x2="208"
+           y2="203"
+           stroke="#2c2420"
+           stroke-width="2"
+           id="line35" />
+        <line
+           x1="224"
+           y1="195"
+           x2="223"
+           y2="208"
+           stroke="#2c2420"
+           stroke-width="2"
+           id="line36" />
+        <line
+           x1="240"
+           y1="197"
+           x2="240"
+           y2="211"
+           stroke="#2c2420"
+           stroke-width="2"
+           id="line37" />
+        <line
+           x1="256"
+           y1="197"
+           x2="256"
+           y2="212"
+           stroke="#2c2420"
+           stroke-width="2"
+           id="line38" />
+        <line
+           x1="272"
+           y1="195"
+           x2="274"
+           y2="210"
+           stroke="#2c2420"
+           stroke-width="2"
+           id="line39" />
+        <line
+           x1="284"
+           y1="192"
+           x2="286"
+           y2="205"
+           stroke="#2c2420"
+           stroke-width="2"
+           id="line40" />
+      </g>
+    </g>
+  </g>
+</svg>
