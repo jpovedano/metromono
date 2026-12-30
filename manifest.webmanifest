@@ -1,9 +1,10 @@
 {
   "name": "Metromono",
+  "id": "/metromono/",
   "short_name": "Metromono",
   "description": "Visual metronome with synthesized click audio and cymbal animations.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/metromono/",
+  "scope": "/metromono/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#111111",
@@ -28,7 +29,7 @@
     {
       "purpose": "maskable",
       "sizes": "48x48",
-      "src": "assets/amaskable_icon_x48.png",
+      "src": "assets/maskable_icon_x48.png",
       "type": "image/png"
     },
     {
@@ -40,7 +41,7 @@
     {
       "purpose": "maskable",
       "sizes": "96x96",
-      "src": "maskable_icon_x96.png",
+      "src": "assets/maskable_icon_x96.png",
       "type": "image/png"
     },
     {
