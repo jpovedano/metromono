@@ -492,6 +492,11 @@ input[type="range"].range-slider.vol-slider::-moz-range-thumb {
   min-width: 60px;
 }
 
+.vol-slider {
+  flex: 1;
+  min-width: 0;
+}
+
 .volume-pct {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.78rem;
@@ -662,6 +667,14 @@ input[type="range"].range-slider.vol-slider::-moz-range-thumb {
   }
   .selectors-grid {
     grid-template-columns: 1fr;
+  }
+  .volume-row {
+    gap: 8px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+  .volume-label {
+    min-width: auto;
   }
   .bpm-readout {
     width: 100%;
