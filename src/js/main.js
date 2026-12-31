@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let isPlaying = false;
   let bpm = 100;
   let beatsPerBar = 4;
-  let hitMode = 'every'; // 'every' | 'downbeat' | 'backbeat'
+  let hitMode = 'every'; // 'every' | 'half' | 'downbeat' | 'backbeat' | 'quavers' | 'triplets' | 'semiquavers'
   let clickEnabled = true;
   let instEnabled = true;
   let isMuted = false;
@@ -476,24 +476,30 @@ document.addEventListener('DOMContentLoaded', () => {
       const beatInBar = nextBeatIndex;
       const isAccent = beatInBar === 0;
       const willHit = shouldHitOnBeat(beatInBar);
+      const subdivisions = window.AppMetronome.getSubdivisions(hitMode);
+      const subDuration = secondsPerBeat / subdivisions;
 
       scheduleClick(nextNoteTime, isAccent, beatInBar);
-      let hand = lastHitHand;
-      if (willHit) {
-        hand = snareHand;
-        snareHand = 1 - snareHand;
-        lastHitHand = hand;
-        scheduleInstrument(nextNoteTime, isAccent);
-      }
+      for (let sub = 0; sub < subdivisions; sub++) {
+        const subTime = nextNoteTime + sub * subDuration;
+        const subIsAccent = isAccent && sub === 0;
+        let hand = lastHitHand;
+        if (willHit) {
+          hand = snareHand;
+          snareHand = 1 - snareHand;
+          lastHitHand = hand;
+          scheduleInstrument(subTime, subIsAccent);
+        }
 
-      beatQueue.push({
-        beatInBar,
-        time: nextNoteTime,
-        duration: secondsPerBeat,
-        willHit,
-        isAccent,
-        hand
-      });
+        beatQueue.push({
+          beatInBar,
+          time: subTime,
+          duration: subDuration,
+          willHit,
+          isAccent: subIsAccent,
+          hand
+        });
+      }
 
       nextNoteTime += secondsPerBeat;
       nextBeatIndex = (nextBeatIndex + 1) % beatsPerBar;
@@ -1080,7 +1086,7 @@ document.addEventListener('DOMContentLoaded', () => {
         beatsPerBar = saved.beatsPerBar;
         timeSigSelect.value = String(beatsPerBar);
       }
-      if (['every', 'downbeat', 'backbeat'].includes(saved.hitMode)) {
+      if (['every', 'half', 'downbeat', 'backbeat', 'quavers', 'triplets', 'semiquavers'].includes(saved.hitMode)) {
         hitMode = saved.hitMode;
         hitModeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === hitMode));
       }

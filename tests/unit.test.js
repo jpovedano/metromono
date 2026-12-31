@@ -63,11 +63,23 @@
   // metronome tests
   test('shouldHitOnBeat handles every, downbeat, and backbeat', () => {
     assertEqual(metronome.shouldHitOnBeat('every', 2, 4), true);
+    assertEqual(metronome.shouldHitOnBeat('half', 0, 4), true);
+    assertEqual(metronome.shouldHitOnBeat('half', 1, 4), false);
+    assertEqual(metronome.shouldHitOnBeat('half', 2, 4), true);
     assertEqual(metronome.shouldHitOnBeat('downbeat', 0, 4), true);
     assertEqual(metronome.shouldHitOnBeat('downbeat', 1, 4), false);
     assertEqual(metronome.shouldHitOnBeat('backbeat', 1, 4), true);
     assertEqual(metronome.shouldHitOnBeat('backbeat', 3, 4), true);
     assertEqual(metronome.shouldHitOnBeat('backbeat', 0, 4), false);
+  });
+
+  test('getSubdivisions returns 1, 2, or 4 based on hitMode', () => {
+    assertEqual(metronome.getSubdivisions('every'), 1);
+    assertEqual(metronome.getSubdivisions('downbeat'), 1);
+    assertEqual(metronome.getSubdivisions('backbeat'), 1);
+    assertEqual(metronome.getSubdivisions('quavers'), 2);
+    assertEqual(metronome.getSubdivisions('triplets'), 3);
+    assertEqual(metronome.getSubdivisions('semiquavers'), 4);
   });
 
   test('getBeatDurationSec and getBeatNumberDisplay compute expected values', () => {

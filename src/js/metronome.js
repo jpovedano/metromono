@@ -1,6 +1,7 @@
 (function (root) {
   function shouldHitOnBeat(hitMode, beatInBar, beatsPerBar) {
     if (hitMode === 'every') return true;
+    if (hitMode === 'half') return beatInBar % 2 === 0;
     if (hitMode === 'downbeat') return beatInBar === 0;
     if (hitMode === 'backbeat') {
       if (beatsPerBar === 4) return beatInBar === 1 || beatInBar === 3;
@@ -12,6 +13,13 @@
     return true;
   }
 
+  function getSubdivisions(hitMode) {
+    if (hitMode === 'quavers') return 2;
+    if (hitMode === 'triplets') return 3;
+    if (hitMode === 'semiquavers') return 4;
+    return 1;
+  }
+
   function getBeatDurationSec(bpm) {
     return 60 / bpm;
   }
@@ -20,7 +28,7 @@
     return (typeof beatInBar === 'number' && beatInBar >= 0 ? beatInBar : 0) + 1;
   }
 
-  const api = { shouldHitOnBeat, getBeatDurationSec, getBeatNumberDisplay };
+  const api = { shouldHitOnBeat, getSubdivisions, getBeatDurationSec, getBeatNumberDisplay };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
