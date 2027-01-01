@@ -54,6 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const volumePct = document.getElementById('volumePct');
   const muteBtn = document.getElementById('muteBtn');
   const animSelect = document.getElementById('animSelect');
+  const prevAnimBtn = document.getElementById('prevAnimBtn');
+  const nextAnimBtn = document.getElementById('nextAnimBtn');
   const clickSoundSelect = document.getElementById('clickSoundSelect');
   const hitModeBtns = document.querySelectorAll('.hit-mode-btn');
   const toggleClickBtn = document.getElementById('toggleClickBtn');
@@ -985,6 +987,20 @@ document.addEventListener('DOMContentLoaded', () => {
     applyAnimModeUI();
     saveState();
   });
+
+  function stepAnimMode(delta) {
+    const options = Array.from(animSelect.options);
+    if (!options.length) return;
+    const idx = options.findIndex((o) => o.value === animMode);
+    const nextIdx = (idx + delta + options.length) % options.length;
+    animMode = options[nextIdx].value;
+    animSelect.value = animMode;
+    applyAnimModeUI();
+    saveState();
+  }
+
+  prevAnimBtn.addEventListener('click', () => stepAnimMode(-1));
+  nextAnimBtn.addEventListener('click', () => stepAnimMode(1));
 
   clickSoundSelect.addEventListener('change', (e) => {
     clickSound = e.target.value;

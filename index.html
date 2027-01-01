@@ -48,7 +48,11 @@
 
     <!-- SVG Stage -->
     <section class="stage">
-      <div id="chimpStage" class="svg-wrap" title="Click or press C to trigger a hit!">
+      <div class="stage-row">
+        <button id="prevAnimBtn" type="button" class="stage-nav-btn" aria-label="Previous animation" title="Previous animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="chimpStage" class="svg-wrap" title="Click or press C to trigger a hit!">
         <svg id="chimpScene" viewBox="0 0 500 400" role="img" aria-label="Animated jolly cartoon monkey playing cymbals or snare drum in sync with the metronome">
           <defs>
             <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
@@ -343,6 +347,10 @@
           </g>
         </svg>
       </div>
+        <button id="nextAnimBtn" type="button" class="stage-nav-btn" aria-label="Next animation" title="Next animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
 
       <p id="tapHint" class="tap-hint">Click the chimp or press <strong>C</strong> anytime to crash cymbals</p>
 
@@ -375,63 +383,8 @@
         </div>
       </div>
 
-      <!-- Actions Row -->
-      <div class="action-row">
-        <button id="startStopBtn" type="button" class="btn-primary font-display">
-          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg id="stopIcon" class="hidden" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-          <span id="startStopLabel">Start</span>
-          <span class="shortcut-hint">(Space)</span>
-        </button>
-
-        <button id="tapBtn" type="button" class="btn-secondary" data-i18n="tapTempo">Tap Tempo</button>
-
-        <button id="testSoundBtn" type="button" class="btn-secondary" data-i18n="testSound">Test Sound</button>
-
-        <select id="timeSigSelect" class="time-select" aria-label="Time Signature">
-          <option value="2">2 / 4</option>
-          <option value="3">3 / 4</option>
-          <option value="4" selected>4 / 4</option>
-          <option value="6">6 / 8</option>
-        </select>
-      </div>
-
-      <!-- Master Volume Row -->
-      <div class="volume-row">
-        <span class="volume-label" data-i18n="volume">Volume</span>
-        <input id="volumeSlider" type="range" min="0" max="100" value="85" class="range-slider vol-slider" aria-label="Master Volume" />
-        <span id="volumePct" class="volume-pct">85%</span>
-        <button id="muteBtn" type="button" class="toggle-pill" aria-pressed="false">
-          <span class="dot"></span>Mute
-        </button>
-      </div>
-
-      <!-- Animation & Click Sound Selectors -->
-      <div class="selectors-grid">
-        <div class="selector-card">
-          <label for="animSelect" class="sound-label" data-i18n="animation">Animation</label>
-          <select id="animSelect" class="sound-select" aria-label="Animation">
-            <option value="cymbals" selected data-i18n="animCymbals">Cymbals</option>
-            <option value="snare" data-i18n="animSnare">Snare Drum</option>
-            <option value="numbers" data-i18n="animNumbers">Numbers</option>
-            <option value="metronome" data-i18n="animMetronome">Classical Metronome</option>
-          </select>
-        </div>
-
-        <div class="selector-card">
-          <label for="clickSoundSelect" class="sound-label" data-i18n="clickSound">Click Sound</label>
-          <select id="clickSoundSelect" class="sound-select" aria-label="Click Sound">
-            <option value="gm_woodblock" selected data-i18n="soundWoodblock">GM Woodblock (76/77)</option>
-            <option value="gm_metronome" data-i18n="soundMetronome">GM Metronome &amp; Bell (33/34)</option>
-            <option value="gm_sidestick" data-i18n="soundSidestick">GM Side Stick / Rim (37)</option>
-            <option value="mechanical" data-i18n="soundMechanical">Mechanical (Tick-Tock)</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Hit Pattern & Independent Sound Toggles -->
-      <div class="bottom-row">
-        <div class="segmented" role="group" aria-label="Hit Pattern">
+      <!-- Hit Pattern / Rhythm Buttons -->
+      <div class="segmented" role="group" aria-label="Hit Pattern">
           <button type="button" data-mode="whole" class="hit-mode-btn">
             <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
               <ellipse cx="12" cy="12" rx="6.2" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.3"/>
@@ -501,7 +454,64 @@
             </svg>
             <span data-i18n="hitBackbeat">Backbeat (2 &amp; 4)</span>
           </button>
+      </div>
+
+      <!-- Actions Row -->
+      <div class="action-row">
+        <button id="startStopBtn" type="button" class="btn-primary font-display">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="stopIcon" class="hidden" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          <span id="startStopLabel">Start</span>
+          <span class="shortcut-hint">(Space)</span>
+        </button>
+
+        <button id="tapBtn" type="button" class="btn-secondary" data-i18n="tapTempo">Tap Tempo</button>
+
+        <button id="testSoundBtn" type="button" class="btn-secondary" data-i18n="testSound">Test Sound</button>
+
+        <select id="timeSigSelect" class="time-select" aria-label="Time Signature">
+          <option value="2">2 / 4</option>
+          <option value="3">3 / 4</option>
+          <option value="4" selected>4 / 4</option>
+          <option value="6">6 / 8</option>
+        </select>
+      </div>
+
+      <!-- Master Volume Row -->
+      <div class="volume-row">
+        <span class="volume-label" data-i18n="volume">Volume</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="85" class="range-slider vol-slider" aria-label="Master Volume" />
+        <span id="volumePct" class="volume-pct">85%</span>
+        <button id="muteBtn" type="button" class="toggle-pill" aria-pressed="false">
+          <span class="dot"></span>Mute
+        </button>
+      </div>
+
+      <!-- Animation & Click Sound Selectors -->
+      <div class="selectors-grid">
+        <div class="selector-card">
+          <label for="animSelect" class="sound-label" data-i18n="animation">Animation</label>
+          <select id="animSelect" class="sound-select" aria-label="Animation">
+            <option value="cymbals" selected data-i18n="animCymbals">Cymbals</option>
+            <option value="snare" data-i18n="animSnare">Snare Drum</option>
+            <option value="numbers" data-i18n="animNumbers">Numbers</option>
+            <option value="metronome" data-i18n="animMetronome">Classical Metronome</option>
+          </select>
         </div>
+
+        <div class="selector-card">
+          <label for="clickSoundSelect" class="sound-label" data-i18n="clickSound">Click Sound</label>
+          <select id="clickSoundSelect" class="sound-select" aria-label="Click Sound">
+            <option value="gm_woodblock" selected data-i18n="soundWoodblock">GM Woodblock (76/77)</option>
+            <option value="gm_metronome" data-i18n="soundMetronome">GM Metronome &amp; Bell (33/34)</option>
+            <option value="gm_sidestick" data-i18n="soundSidestick">GM Side Stick / Rim (37)</option>
+            <option value="mechanical" data-i18n="soundMechanical">Mechanical (Tick-Tock)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Independent Sound Toggles -->
+      <div class="bottom-row">
 
         <div class="toggles">
           <button id="toggleClickBtn" type="button" aria-pressed="true" class="toggle-pill click-on">
