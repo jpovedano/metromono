@@ -432,13 +432,75 @@
       <!-- Hit Pattern & Independent Sound Toggles -->
       <div class="bottom-row">
         <div class="segmented" role="group" aria-label="Hit Pattern">
-          <button type="button" data-mode="every" class="hit-mode-btn active" data-i18n="hitEvery">Quarter Note</button>
-          <button type="button" data-mode="half" class="hit-mode-btn" data-i18n="hitHalf">Half Note</button>
-          <button type="button" data-mode="quavers" class="hit-mode-btn" data-i18n="hitQuavers">Eighth Note</button>
-          <button type="button" data-mode="triplets" class="hit-mode-btn" data-i18n="hitTriplets">Triplet</button>
-          <button type="button" data-mode="semiquavers" class="hit-mode-btn" data-i18n="hitSemiquavers">Sixteenth Note</button>
-          <button type="button" data-mode="downbeat" class="hit-mode-btn" data-i18n="hitDownbeat">Downbeat (1)</button>
-          <button type="button" data-mode="backbeat" class="hit-mode-btn" data-i18n="hitBackbeat">Backbeat (2 &amp; 4)</button>
+          <button type="button" data-mode="whole" class="hit-mode-btn">
+            <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="12" rx="6.2" ry="4.4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+              <ellipse cx="12" cy="12" rx="3.4" ry="2.2" transform="rotate(-18 12 12)" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span data-i18n="hitWhole">Whole Note</span>
+          </button>
+          <button type="button" data-mode="half" class="hit-mode-btn">
+            <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="10" cy="17.5" rx="4.2" ry="3.1" transform="rotate(-20 10 17.5)" fill="none" stroke="currentColor" stroke-width="2.1"/>
+              <line x1="13.8" y1="16.5" x2="13.8" y2="4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hitHalf">Half Note</span>
+          </button>
+          <button type="button" data-mode="every" class="hit-mode-btn active">
+            <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="10" cy="17.5" rx="4.2" ry="3.1" transform="rotate(-20 10 17.5)" fill="currentColor"/>
+              <line x1="13.6" y1="16.5" x2="13.6" y2="4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hitEvery">Quarter Note</span>
+          </button>
+          <button type="button" data-mode="quavers" class="hit-mode-btn">
+            <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="9.5" cy="17.5" rx="4" ry="3" transform="rotate(-20 9.5 17.5)" fill="currentColor"/>
+              <line x1="13" y1="16.5" x2="13" y2="4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M13 4.2 C16.5 6.2 18.8 8.5 17.8 12.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hitQuavers">Eighth Note</span>
+          </button>
+          <button type="button" data-mode="triplets" class="hit-mode-btn">
+            <svg class="note-icon note-icon-wide" viewBox="0 0 32 24" aria-hidden="true">
+              <text x="17.5" y="6.8" text-anchor="middle" font-size="7.2" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">3</text>
+              <line x1="8.8" y1="9.2" x2="27.2" y2="9.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <line x1="8.8" y1="9.2" x2="8.8" y2="18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="18" y1="9.2" x2="18" y2="18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="27.2" y1="9.2" x2="27.2" y2="18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="6.2" cy="18.8" rx="3" ry="2.2" transform="rotate(-20 6.2 18.8)" fill="currentColor"/>
+              <ellipse cx="15.4" cy="18.8" rx="3" ry="2.2" transform="rotate(-20 15.4 18.8)" fill="currentColor"/>
+              <ellipse cx="24.6" cy="18.8" rx="3" ry="2.2" transform="rotate(-20 24.6 18.8)" fill="currentColor"/>
+            </svg>
+            <span data-i18n="hitTriplets">Triplet</span>
+          </button>
+          <button type="button" data-mode="semiquavers" class="hit-mode-btn">
+            <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="9.5" cy="17.8" rx="4" ry="2.9" transform="rotate(-20 9.5 17.8)" fill="currentColor"/>
+              <line x1="13" y1="16.8" x2="13" y2="4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M13 4.2 C16.5 6 18.8 8 17.8 11.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M13 8.4 C16.5 10.2 18.8 12.2 17.8 15.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hitSemiquavers">Sixteenth Note</span>
+          </button>
+          <button type="button" data-mode="downbeat" class="hit-mode-btn">
+            <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 3.2 L15 5.4 L8.5 7.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="10.2" cy="18.2" rx="3.9" ry="2.8" transform="rotate(-20 10.2 18.2)" fill="currentColor"/>
+              <line x1="13.6" y1="17.2" x2="13.6" y2="9.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hitDownbeat">Downbeat (1)</span>
+          </button>
+          <button type="button" data-mode="backbeat" class="hit-mode-btn">
+            <svg class="note-icon note-icon-wide" viewBox="0 0 28 24" aria-hidden="true">
+              <ellipse cx="6.2" cy="18.2" rx="3.2" ry="2.4" transform="rotate(-20 6.2 18.2)" fill="currentColor" opacity="0.45"/>
+              <line x1="9" y1="17.3" x2="9" y2="9.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+              <path d="M17.2 3.2 L23.4 5.3 L17.2 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="19" cy="18.2" rx="3.4" ry="2.5" transform="rotate(-20 19 18.2)" fill="currentColor"/>
+              <line x1="22" y1="17.3" x2="22" y2="9.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="hitBackbeat">Backbeat (2 &amp; 4)</span>
+          </button>
         </div>
 
         <div class="toggles">

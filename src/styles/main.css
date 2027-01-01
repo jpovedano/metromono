@@ -570,6 +570,7 @@ input[type="range"].range-slider.vol-slider::-moz-range-thumb {
 .segmented {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
   background: rgba(235, 230, 218, 0.78);
   padding: 4px;
@@ -585,7 +586,22 @@ input[type="range"].range-slider.vol-slider::-moz-range-thumb {
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.note-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.note-icon-wide {
+  width: 22px;
 }
 
 .hit-mode-btn:hover {

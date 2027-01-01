@@ -1,6 +1,7 @@
 (function (root) {
   function shouldHitOnBeat(hitMode, beatInBar, beatsPerBar) {
     if (hitMode === 'every') return true;
+    if (hitMode === 'whole') return beatInBar % 4 === 0;
     if (hitMode === 'half') return beatInBar % 2 === 0;
     if (hitMode === 'downbeat') return beatInBar === 0;
     if (hitMode === 'backbeat') {

@@ -63,6 +63,10 @@
   // metronome tests
   test('shouldHitOnBeat handles every, downbeat, and backbeat', () => {
     assertEqual(metronome.shouldHitOnBeat('every', 2, 4), true);
+    assertEqual(metronome.shouldHitOnBeat('whole', 0, 4), true);
+    assertEqual(metronome.shouldHitOnBeat('whole', 1, 4), false);
+    assertEqual(metronome.shouldHitOnBeat('whole', 2, 4), false);
+    assertEqual(metronome.shouldHitOnBeat('whole', 3, 4), false);
     assertEqual(metronome.shouldHitOnBeat('half', 0, 4), true);
     assertEqual(metronome.shouldHitOnBeat('half', 1, 4), false);
     assertEqual(metronome.shouldHitOnBeat('half', 2, 4), true);
